@@ -1,0 +1,28 @@
+# File created by BioTomateDE, 2026-01-22
+#
+# rustc 1.92.0 (ded5c06cf 2025-12-08)
+# cargo 1.92.0 (344c4567c 2025-10-21)
+# clippy 0.1.92 (ded5c06cf2 2025-12-08)
+#
+# How to reproduce:
+# Clone this repository
+# Run `cargo clippy`
+
+[package]
+name = "bug-clippy-multiple-crate-versions"
+version = "0.0.0"
+edition = "2024"
+
+[lints.clippy]
+multiple-crate-versions = "warn"
+
+
+[dependencies.reqwest]
+version = "=0.13.1"
+default-features = false
+features = ["blocking", "cookies", "form", "json", "query", "rustls"]
+
+[dependencies.serde_json]
+version = "=1.0.149"
+default-features = false
+features = ["std"]
